@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b7f80">
+<title>Concours de Canards — Votez !</title>
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bandeau-demo" hidden>Mode démonstration — les votes restent sur cet appareil. <a href="#reset">Tout remettre à zéro</a></div>
+<main id="app" aria-live="polite"></main>
+
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Dessin agrandi" hidden>
+  <header class="zoom-haut">
+    <span class="zoom-num"></span>
+    <button class="zoom-fermer" type="button" aria-label="Retour à la galerie">✕</button>
+  </header>
+  <div class="zoom-scene"><img class="zoom-img" alt=""></div>
+  <footer class="zoom-bas">
+    <span class="zoom-astuce">Touchez le dessin pour zoomer · tournez l'écran pour le voir en grand</span>
+    <button class="btn btn-coeur" type="button" aria-pressed="false">
+      <img src="img/canard-mini.webp" alt="" width="28" height="28"><span></span>
+    </button>
+    <button class="btn btn-retour" type="button">Retour à la galerie</button>
+  </footer>
+</div>
+
+<dialog id="confirmer">
+  <h2>On valide ?</h2>
+  <div class="recap"></div>
+  <p class="definitif">Votre vote est <strong>définitif</strong> : il ne pourra plus être modifié.</p>
+  <p class="erreur" role="alert" hidden></p>
+  <div class="actions">
+    <button class="btn btn-plat" type="button" data-fermer>Je modifie</button>
+    <button class="btn btn-bec" type="button" data-envoyer>Je vote !</button>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

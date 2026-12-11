@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Affiche QR code — Concours de Canards</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: #ddd; }
+  .reglage { max-width: 620px; margin: 16px auto; padding: 0 16px; display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+  .reglage label { flex: 1 1 300px; font-weight: 700; font-size: 14px; }
+  .reglage input { display: block; width: 100%; font: inherit; padding: 10px; border: 2px solid var(--costume); border-radius: 10px; }
+  .feuille { width: 210mm; max-width: 100%; aspect-ratio: 210/297; margin: 0 auto 40px; background: var(--sarcelle); color: #fff; text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 7% 8%; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .feuille h1 { font-size: clamp(30px, 7.2vw, 60px); font-weight: 900; }
+  .feuille p { margin: 0; font-size: clamp(16px, 3.2vw, 26px); }
+  .duo { display: flex; align-items: center; justify-content: center; gap: 4%; width: 100%; }
+  .duo > img { width: 42%; }
+  #qr { width: 46%; background: #fff; padding: 3%; border-radius: 6%; }
+  #qr svg { display: block; width: 100%; height: auto; }
+  .url { font-weight: 800; word-break: break-all; }
+  @media print { .reglage { display: none; } body { background: none; } .feuille { margin: 0; width: 100%; height: 100vh; } @page { size: A4; margin: 0; } }
+</style>
+</head>
+<body>
+<div class="reglage">
+  <label>Adresse du site de vote <input id="adresse" type="url"></label>
+  <button class="btn btn-bec" onclick="print()">Imprimer</button>
+</div>
+<div class="feuille">
+  <div><h1 id="titre"></h1></div>
+  <p>Découvrez les dessins et offrez vos canards<br>à vos trois coups de cœur !</p>
+  <div class="duo"><img src="img/canard-coucou.webp" alt=""><div id="qr"></div></div>
+  <p><b>Scannez pour voter</b><br><span id="limite"></span></p>
+  <p class="url" id="url"></p>
+</div>
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  const C = window.CONCOURS, champ = document.getElementById("adresse");
+  document.getElementById("titre").textContent = C.titre;
+  document.getElementById("limite").textContent = "jusqu'au " + new Date(C.dateLimite).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  champ.value = location.href.replace(/affiche\.html.*$/, "");
+  function dessiner() {
+    const q = qrcode(0, "M"); q.addData(champ.value); q.make();
+    document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+    document.getElementById("url").textContent = champ.value.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  }
+  champ.addEventListener("input", dessiner); dessiner();
+</script>
+</body>
+</html>
