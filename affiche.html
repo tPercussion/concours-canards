@@ -4,50 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Affiche QR code — Concours de Canards</title>
-<link rel="stylesheet" href="style.css">
+<title>Affiche et cartes QR code — Concours de Canards</title>
 <style>
-  body { background: #ddd; }
-  .reglage { max-width: 620px; margin: 16px auto; padding: 0 16px; display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
-  .reglage label { flex: 1 1 300px; font-weight: 700; font-size: 14px; }
-  .reglage input { display: block; width: 100%; font: inherit; padding: 10px; border: 2px solid var(--costume); border-radius: 10px; }
-  .feuille { width: 210mm; max-width: 100%; aspect-ratio: 210/297; margin: 0 auto 40px; background: var(--sarcelle); color: #fff; text-align: center;
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 7% 8%; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .feuille h1 { font-size: clamp(30px, 7.2vw, 60px); font-weight: 900; }
-  .feuille p { margin: 0; font-size: clamp(16px, 3.2vw, 26px); }
+  @font-face { font-family: "Satoshi"; src: url("polices/satoshi-500.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Satoshi"; src: url("polices/satoshi-700.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Satoshi"; src: url("polices/satoshi-900.woff2") format("woff2"); font-weight: 900; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d9d5cc; font-family: "Satoshi", system-ui, sans-serif; font-weight: 500; color: #1b1b1c; }
+  .reglage { max-width: 210mm; margin: 0 auto; padding: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: end; font-size: 14px; }
+  .reglage label { flex: 1 1 260px; font-weight: 700; }
+  .reglage input, .reglage select, .reglage button { display: block; width: 100%; font: inherit; padding: 9px 10px; border: 2px solid #1b1b1c; border-radius: 8px; background: #fff; }
+  .reglage .petit { flex: 0 0 170px; }
+  .reglage button { background: #f5821f; font-weight: 700; cursor: pointer; }
+
+  .page { width: 210mm; height: 297mm; margin: 0 auto 30px; background: #fff; overflow: hidden; }
+  /* Une « œuvre encadrée » : cadre noir épais, passe-partout ivoire, texte ivoire sur le bas du cadre */
+  .tableau { --u: 1mm; height: 100%; background: #0e0e0f; padding: calc(13 * var(--u)); padding-bottom: 0; display: flex; flex-direction: column;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .toile { flex: 1; min-height: 0; background: #f7f2e7; padding: calc(9 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+  .toile h1 { margin: 0; font-weight: 900; font-size: calc(17 * var(--u)); line-height: 1.02; letter-spacing: -.02em; color: #065a5c; text-wrap: balance; }
+  .toile p { margin: 0; font-size: calc(6.4 * var(--u)); line-height: 1.3; }
   .duo { display: flex; align-items: center; justify-content: center; gap: 4%; width: 100%; }
-  .duo > img { width: 42%; }
-  #qr { width: 46%; background: #fff; padding: 3%; border-radius: 6%; }
-  #qr svg { display: block; width: 100%; height: auto; }
-  .url { font-weight: 800; word-break: break-all; }
-  @media print { .reglage { display: none; } body { background: none; } .feuille { margin: 0; width: 100%; height: 100vh; } @page { size: A4; margin: 0; } }
+  .duo img { width: 40%; height: auto; }
+  .qr { width: 46%; background: #fff; padding: calc(4 * var(--u)); border: calc(1 * var(--u)) solid #1b1b1c; }
+  .qr svg { display: block; width: 100%; height: auto; }
+  .date { font-weight: 700; }
+  .url { font-size: calc(4.4 * var(--u)) !important; font-weight: 700; word-break: break-all; color: #065a5c; }
+  .cartel { height: calc(13 * var(--u)); display: grid; place-items: center; color: #f7f2e7; font-weight: 700; font-size: calc(5.2 * var(--u)); letter-spacing: .16em; text-transform: uppercase; }
+
+  /* Cartes : 4 par feuille A4, à découper */
+  .page.cartes { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6mm; padding: 8mm; }
+  .page.cartes .tableau { --u: .44mm; }
+  body[data-format="affiche"] .cartes, body[data-format="cartes"] .affiche { display: none; }
+  @media print {
+    .reglage { display: none; } body { background: none; } .page { margin: 0; }
+    @page { size: A4; margin: 0; }
+  }
 </style>
 </head>
-<body>
+<body data-format="affiche">
 <div class="reglage">
   <label>Adresse du site de vote <input id="adresse" type="url"></label>
-  <button class="btn btn-bec" onclick="print()">Imprimer</button>
+  <label class="petit">Format <select id="format"><option value="affiche">Affiche A4</option><option value="cartes">4 cartes par feuille</option></select></label>
+  <label class="petit">&nbsp;<button onclick="print()">Imprimer</button></label>
 </div>
-<div class="feuille">
-  <div><h1 id="titre"></h1></div>
-  <p>Découvrez les dessins et offrez vos canards<br>à vos trois coups de cœur !</p>
-  <div class="duo"><img src="img/canard-coucou.webp" alt=""><div id="qr"></div></div>
-  <p><b>Scannez pour voter</b><br><span id="limite"></span></p>
-  <p class="url" id="url"></p>
-</div>
+<div class="page affiche"></div>
+<div class="page cartes"></div>
+
+<template id="modele">
+  <div class="tableau">
+    <div class="toile">
+      <h1 class="titre"></h1>
+      <p>Découvrez les dessins et offrez vos canards<br>à vos trois coups de cœur&nbsp;!</p>
+      <div class="duo"><img src="img/canard-coucou.webp" alt=""><div class="qr"></div></div>
+      <p class="date"></p>
+      <p class="url"></p>
+    </div>
+    <div class="cartel">Scannez pour voter</div>
+  </div>
+</template>
+
 <script src="config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-  const C = window.CONCOURS, champ = document.getElementById("adresse");
-  document.getElementById("titre").textContent = C.titre;
-  document.getElementById("limite").textContent = "jusqu'au " + new Date(C.dateLimite).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-  champ.value = location.href.replace(/affiche\.html.*$/, "");
+  const C = window.CONCOURS, champ = document.getElementById("adresse"), format = document.getElementById("format");
+  const modele = document.getElementById("modele");
+  document.querySelector(".affiche").append(modele.content.cloneNode(true));
+  for (let i = 0; i < 4; i++) document.querySelector(".cartes").append(modele.content.cloneNode(true));
+  const limite = new Date(C.dateLimite).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).replace(":", " h ");
+  document.querySelectorAll(".titre").forEach(e => e.textContent = C.titre);
+  document.querySelectorAll(".date").forEach(e => e.textContent = "Votes ouverts jusqu'au " + limite);
+  // #cartes dans l'adresse ouvre directement la planche de cartes ; ?u=… force l'adresse du QR code
+  const forcee = new URLSearchParams(location.search).get("u");
+  champ.value = forcee || location.href.replace(/affiche\.html.*$/, "");
+  if (location.hash === "#cartes") format.value = "cartes";
   function dessiner() {
+    document.body.dataset.format = format.value;
     const q = qrcode(0, "M"); q.addData(champ.value); q.make();
-    document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
-    document.getElementById("url").textContent = champ.value.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    const svg = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+    document.querySelectorAll(".qr").forEach(e => e.innerHTML = svg);
+    document.querySelectorAll(".url").forEach(e => e.textContent = champ.value.replace(/^https?:\/\//, "").replace(/\/$/, ""));
   }
-  champ.addEventListener("input", dessiner); dessiner();
+  champ.addEventListener("input", dessiner); format.addEventListener("change", dessiner); dessiner();
 </script>
 </body>
 </html>
