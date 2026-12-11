@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Carte d'invitation au vote — Concours de Canards</title>
+<style>
+  @font-face { font-family: "Satoshi"; src: url("polices/satoshi-500.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Satoshi"; src: url("polices/satoshi-700.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Satoshi"; src: url("polices/satoshi-900.woff2") format("woff2"); font-weight: 900; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; }
+  /* Format carte de crédit : 85,6 × 54 mm, coins arrondis. --u = 1 % de la largeur de la carte. */
+  .carte {
+    --u: 1vw; display: flex; width: 100vw; height: calc(100vw * 54 / 85.6); overflow: hidden;
+    background: #0e0e0f; border-radius: calc(4.2 * var(--u)); padding: calc(2.6 * var(--u)); flex-direction: column;
+    font-family: "Satoshi", system-ui, sans-serif; color: #1b1b1c; text-decoration: none;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  .fond { flex: 1; min-height: 0; background: #f7f2e7; border-radius: calc(2 * var(--u)); display: flex; align-items: center; gap: calc(3 * var(--u)); padding: calc(3 * var(--u)) calc(3.4 * var(--u)); }
+  .texte { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; }
+  h1 { margin: 0; font-weight: 900; font-size: calc(5.7 * var(--u)); line-height: 1.02; text-wrap: balance; letter-spacing: -.02em; color: #065a5c; }
+  .quoi { margin: 0; font-weight: 700; font-size: calc(3.3 * var(--u)); line-height: 1.22; }
+  .bas { display: flex; align-items: flex-end; gap: calc(2 * var(--u)); }
+  .bas img { width: calc(11.5 * var(--u)); height: auto; margin: 0 0 calc(-1 * var(--u)) calc(-1.5 * var(--u)); }
+  .date { margin: 0; font-weight: 700; font-size: calc(3.3 * var(--u)); line-height: 1.2; padding-bottom: calc(.8 * var(--u)); white-space: nowrap; }
+  .date small { display: block; font-weight: 500; font-size: calc(2.8 * var(--u)); color: #4b4b4f; }
+  .droite { flex: none; width: calc(32 * var(--u)); }
+  .qr { background: #fff; padding: calc(1.8 * var(--u)); border: calc(.5 * var(--u)) solid #1b1b1c; border-radius: calc(1.2 * var(--u)); }
+  .qr svg { display: block; width: 100%; height: auto; }
+  .bouton { align-self: flex-start; background: #f5821f; color: #1b1b1c; border-radius: 99vw; font-weight: 900; font-size: calc(3.6 * var(--u)); line-height: 1; white-space: nowrap; padding: calc(1.7 * var(--u)) calc(3.4 * var(--u)); box-shadow: 0 calc(.6 * var(--u)) 0 #b85c0f; }
+  @page { size: 85.6mm 54mm; margin: 0; }
+</style>
+</head>
+<body>
+<a class="carte" id="carte" href="#">
+  <div class="fond">
+    <div class="texte">
+      <h1 id="titre"></h1>
+      <p class="quoi">Découvrez les dessins et votez<br>pour vos 3 coups de cœur&nbsp;!</p>
+      <div class="bouton">Scannez ou cliquez ici&nbsp;→</div>
+      <div class="bas">
+        <img src="img/canard-coucou.webp" alt="">
+        <p class="date"><small>Votes ouverts jusqu'au</small><span id="date"></span></p>
+      </div>
+    </div>
+    <div class="droite">
+      <div class="qr" id="qr"></div>
+    </div>
+  </div>
+</a>
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  const C = window.CONCOURS;
+  const adresse = new URLSearchParams(location.search).get("u") || location.href.replace(/carte\.html.*$/, "");
+  document.getElementById("carte").href = adresse;
+  document.getElementById("titre").textContent = C.titre;
+  document.getElementById("date").textContent = new Date(C.dateLimite).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).replace(":", " h ").replace(" h 00", " h");
+  const q = qrcode(0, "M"); q.addData(adresse); q.make();
+  document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+</script>
+</body>
+</html>
