@@ -22,7 +22,7 @@ alter table public.votes    enable row level security;
 
 -- À ADAPTER : date limite, nombre de dessins, code secret du jury
 insert into public.reglages (date_limite, date_resultats, nb_dessins, code_jury)
-values ('2026-12-17 18:00:00+01', '2026-12-17 20:00:00+01', 18, 'A-CHANGER');
+values ('2026-12-17 18:00:00+01', '2026-12-17 20:00:00+01', 19, 'A-CHANGER');
 
 -- État du concours (public)
 create function public.etat() returns json

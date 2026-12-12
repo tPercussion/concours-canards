@@ -21,7 +21,7 @@ window.CONCOURS = {
      "auteur" s'écrit en blanc sur le bas du cadre ; laisser "" si inconnu. */
   dessins: [
     "Aline", "Anaëlle", "Anita", "Lisa", "Lou", "Marceau", "Hugo", "Arthur", "Benjamin", "Caroline",
-    "Frederick", "Guillaume", "Laurène", "Marcellin", "Sarah", "Soline", "Valentin", "Maïwenn"
+    "Frederick", "Guillaume", "Laurène", "Marcellin", "Sarah", "Soline", "Valentin", "Maïwenn", "Manon"
   ].map((auteur, i) => {
     const n = String(i + 1).padStart(2, "0");
     return { id: i + 1, image: `dessins/${n}.jpg`, vignette: `dessins/vignettes/${n}.jpg`, auteur };
