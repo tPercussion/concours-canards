@@ -136,6 +136,7 @@ function vueAccueil() {
       <img class="mascotte" src="img/canard-lunettes.webp" alt="Un canard à lunettes noires tenant un hautbois" width="320" height="320">
       <h1>${esc(C.titre)}</h1>
       <p class="accroche">${esc(C.accroche)}</p>
+      ${C.signature ? `<p class="signature">${esc(C.signature)}</p>` : ""}
     </div>
     <ol class="etapes">
       <li><b>Flânez.</b> Ouvrez chaque dessin, dans l'ordre qui vous intrigue.</li>
@@ -145,6 +146,7 @@ function vueAccueil() {
     <p class="echeance">${clos() ? "Votes clos depuis le " + dateFr(limite) : `Votes ouverts jusqu'au <b>${dateFr(limite)}</b><br><small>${restant()}</small>`}
       ${nbVotants != null ? `<br><small>${pluriel(nbVotants, "vote")} déjà ${nbVotants > 1 ? "enregistrés" : "enregistré"}</small>` : ""}</p>
     <div class="actions">${action}</div>
+    ${(C.infos || []).length ? `<dl class="infos">${C.infos.map(i => `<div><dt>${esc(i.titre)}</dt><dd>${esc(i.texte)}</dd></div>`).join("")}</dl>` : ""}
     <nav class="liens"><a href="#regles">Règles du jeu</a><a href="#resultats">Résultats</a></nav>
   </section>`;
 }

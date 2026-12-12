@@ -305,3 +305,10 @@ dialog h2 { font-size: 26px; color: var(--sarcelle-fonce); margin-bottom: 12px; 
 
 /* sur grand écran, la galerie prend toute la largeur du mur */
 body[data-vue="galerie"] main { max-width: 1280px; }
+
+/* Accueil : qui porte le projet, résultats, exposition */
+.signature { margin: 16px auto 0; padding-top: 14px; max-width: 32ch; border-top: 1px solid rgba(255, 255, 255, .35); font-weight: 700; font-size: 16px; line-height: 1.35; }
+.infos { margin: 26px auto 0; max-width: 460px; display: grid; gap: 10px; text-align: left; }
+.infos div { background: var(--papier); border-radius: var(--rond); padding: 12px 14px; box-shadow: 0 1px 2px rgba(40, 30, 10, .12); border-left: 5px solid var(--bec); }
+.infos dt { font-weight: 900; color: var(--sarcelle-fonce); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+.infos dd { margin: 3px 0 0; }

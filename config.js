@@ -26,6 +26,13 @@ window.CONCOURS = {
   }),
 
   /* Règles du jeu affichées sur la page « Règles ». Texte libre. */
+  // Page d'accueil : la signature sous le titre, puis les informations pratiques
+  signature: "Un projet de la classe de hautbois du CRD de Belfort, à l'initiative d'Alix et Alice.",
+  infos: [
+    { titre: "Résultats", texte: "Annoncés à la fin de l'audition de la classe de hautbois, jeudi 17 décembre (début à 18 h 30, amphithéâtre du CRD)." },
+    { titre: "Exposition", texte: "Les dessins sont exposés en salle 202 du CRD de Belfort jusqu'à fin janvier 2027." }
+  ],
+
   regles: [
     { titre: "Le projet",
       texte: "Ce concours est porté par la classe de hautbois du CRD de Belfort. Alix et Alice sont à l'initiative du projet." },
@@ -38,7 +45,7 @@ window.CONCOURS = {
     { titre: "Qui gagne ?",
       texte: "Seuls les votes décident : le dessin qui totalise le plus de canards remporte le concours. En cas d'égalité, c'est le plus grand nombre de n° 1 qui départage, puis le plus grand nombre de n° 2. S'il y a encore égalité, les dessins sont classés ex æquo." },
     { titre: "Jusqu'à quand ?",
-      texte: "Les votes sont ouverts jusqu'au jeudi 17 décembre à 18 h. Les résultats sont affichés sur ce site dès la clôture, avec le nombre de canards reçus par chaque dessin." },
+      texte: "Les votes sont ouverts jusqu'au jeudi 17 décembre à 18 h. Le résultat est annoncé le soir même, à la fin de l'audition de la classe de hautbois (début à 18 h 30, amphithéâtre du CRD de Belfort). Le nombre de canards reçus par chaque dessin est affiché sur ce site." },
     { titre: "L'exposition",
       texte: "Les dessins sont exposés dans la salle 202 du CRD de Belfort jusqu'à fin janvier 2027." }
   ]
