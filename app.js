@@ -416,8 +416,8 @@ async function vueResultats() {
         <p>Pour n'influencer personne, les résultats seront dévoilés ici à la clôture des votes :<br><b>${dateFr(limite)}</b>.</p>
         ${nbVotants != null ? `<p class="statut">${pluriel(nbVotants, "vote")} ${nbVotants > 1 ? "enregistrés" : "enregistré"} pour l'instant</p>` : ""}
       </div>
-      <details class="jury"><summary>Accès jury</summary>
-        <form><label>Code du jury <input type="password" name="code" autocomplete="off" required></label>
+      <details class="jury"><summary>Accès organisateurs</summary>
+        <form><label>Code d'accès <input type="password" name="code" autocomplete="off" required></label>
         <button class="btn btn-plat">Ouvrir</button></form>
         ${codeJury ? `<p class="erreur">${MESSAGES.FERME}</p>` : ""}
       </details>`;
@@ -430,7 +430,7 @@ async function vueResultats() {
   const total = tout.reduce((s, l) => s + l.canards, 0);
   const tete = tout.filter(l => l.rang <= 3 && l.canards > 0);
   zone.innerHTML = `
-    ${!clos() ? `<p class="statut jury-note">Vue réservée au jury — classement provisoire, votes encore ouverts.</p>` : ""}
+    ${!clos() ? `<p class="statut jury-note">Vue réservée aux organisateurs — classement provisoire, votes encore ouverts.</p>` : ""}
     <p class="bilan">${nbVotants != null ? `<b>${pluriel(nbVotants, "votant")}</b> · ` : ""}<b>${pluriel(total, "canard")}</b> ${total > 1 ? "distribués" : "distribué"}</p>
     ${total === 0 ? `<p class="attente">Aucun vote pour l'instant.</p>` : `
     <div class="laureats">${tete.map(l => `
