@@ -4,6 +4,7 @@
 create table public.reglages (
   id          boolean primary key default true check (id),
   date_limite timestamptz not null,
+  date_resultats timestamptz not null,  -- le classement devient public à cette heure
   nb_dessins  int not null,
   code_jury   text not null
 );
@@ -20,14 +21,15 @@ alter table public.reglages enable row level security;
 alter table public.votes    enable row level security;
 
 -- À ADAPTER : date limite, nombre de dessins, code secret du jury
-insert into public.reglages (date_limite, nb_dessins, code_jury)
-values ('2026-12-17 18:00:00+01', 18, 'A-CHANGER');
+insert into public.reglages (date_limite, date_resultats, nb_dessins, code_jury)
+values ('2026-12-17 18:00:00+01', '2026-12-17 20:00:00+01', 18, 'A-CHANGER');
 
 -- État du concours (public)
 create function public.etat() returns json
 language sql stable security definer set search_path = '' as $$
   select json_build_object(
     'date_limite', r.date_limite,
+    'date_resultats', r.date_resultats,
     'clos', now() > r.date_limite,
     'nb_votants', (select count(*) from public.votes))
   from public.reglages r;
@@ -51,14 +53,14 @@ begin
 end;
 $$;
 
--- Résultats : visibles par tous après la clôture, avant uniquement avec le code jury
+-- Résultats : visibles par tous à partir de date_resultats, avant uniquement avec le code
 create function public.resultats(p_code text default null)
 returns table (dessin int, canards int, top1 int, top2 int, top3 int)
 language plpgsql stable security definer set search_path = '' as $$
 declare r public.reglages;
 begin
   select * into r from public.reglages;
-  if not (now() > r.date_limite or coalesce(p_code, '') = r.code_jury) then
+  if not (now() > r.date_resultats or coalesce(p_code, '') = r.code_jury) then
     raise exception 'FERME';
   end if;
   return query

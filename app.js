@@ -62,7 +62,7 @@ const demo = {
     v.push({ id, top }); stock.ecrire(CLE_DEMO, v);
   },
   async resultats(code) {
-    if (!(Date.now() > new Date(C.dateLimite) || code === "canard")) throw new Error("FERME");
+    if (!(Date.now() > new Date(C.dateResultats || C.dateLimite) || code === "canard")) throw new Error("FERME");
     const m = new Map();
     for (const v of this.votes()) v.top.forEach((d, i) => {
       if (d == null) return;
@@ -97,7 +97,9 @@ const message = e => MESSAGES[e.message] || MESSAGES[Object.keys(MESSAGES).find(
 
 let limite = new Date(C.dateLimite);
 let nbVotants = null;
+let revelation = new Date(C.dateResultats || C.dateLimite);
 const clos = () => Date.now() > limite;
+const revele = () => Date.now() > revelation;
 const dateFr = d => d.toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).replace(":", " h ");
 function restant() {
   let s = Math.max(0, Math.floor((limite - Date.now()) / 1000));
@@ -112,6 +114,7 @@ async function rafraichir() {
   try {
     const e = await api.etat();
     if (e && e.date_limite) limite = new Date(e.date_limite);
+    if (e && e.date_resultats) revelation = new Date(e.date_resultats);
     if (e) nbVotants = e.nb_votants ?? null;
   } catch {}
 }
@@ -128,7 +131,7 @@ function vueAccueil() {
   if (S.vote) action = `<p class="statut ok">Votre vote est enregistré, merci !</p>
       <a class="btn btn-bec" href="#merci">Revoir mon vote</a>
       <a class="btn btn-plat" href="#galerie">Revoir la galerie</a>`;
-  else if (clos()) action = `<p class="statut">Les votes sont clos.</p><a class="btn btn-bec" href="#resultats">Voir les résultats</a>`;
+  else if (clos()) action = `<p class="statut">Les votes sont clos.${revele() ? "" : " Résultats sur ce site le " + dateFr(revelation) + "."}</p><a class="btn btn-bec" href="#resultats">${revele() ? "Voir les résultats" : "Page des résultats"}</a>`;
   else action = `<a class="btn btn-bec btn-grand" href="#galerie">${S.vus.length ? "Reprendre ma visite" : "Entrer dans la galerie"}</a>`;
   app.innerHTML = `
   <section class="accueil">
@@ -382,9 +385,9 @@ function vueMerci() {
     <h1>Coin coin, merci !</h1>
     <p>Votre vote est bien enregistré.</p>
     ${S.vote.top ? `<div class="recap">${recapHtml(S.vote.top)}</div>` : ""}
-    <p class="echeance">${clos() ? "Les votes sont clos." : `Résultats du vote du public à partir du <b>${dateFr(limite)}</b>.`}</p>
+    <p class="echeance">${revele() ? "Les résultats sont en ligne." : `Résultats sur ce site à partir du <b>${dateFr(revelation)}</b>.`}</p>
     <div class="actions">
-      <a class="btn btn-bec" href="#resultats">${clos() ? "Voir les résultats" : "Page des résultats"}</a>
+      <a class="btn btn-bec" href="#resultats">${revele() ? "Voir les résultats" : "Page des résultats"}</a>
       <a class="btn btn-plat" href="#galerie">Revoir la galerie</a>
     </div>
   </section>`;
@@ -415,8 +418,8 @@ async function vueResultats() {
       <div class="rideau">
         <img src="img/canard-lunettes.webp" alt="" width="180" height="180">
         <h2>Chut… c'est encore secret</h2>
-        <p>Pour n'influencer personne, les résultats seront dévoilés ici à la clôture des votes :<br><b>${dateFr(limite)}</b>.</p>
-        ${nbVotants != null ? `<p class="statut">${pluriel(nbVotants, "vote")} ${nbVotants > 1 ? "enregistrés" : "enregistré"} pour l'instant</p>` : ""}
+        <p>Pour n'influencer personne, les résultats seront dévoilés ici après l'annonce :<br><b>${dateFr(revelation)}</b>.</p>
+        ${nbVotants != null ? `<p class="statut">${pluriel(nbVotants, "vote")} ${nbVotants > 1 ? "enregistrés" : "enregistré"}${clos() ? "" : " pour l'instant"}</p>` : ""}
       </div>
       <details class="jury"><summary>Accès organisateurs</summary>
         <form><label>Code d'accès <input type="password" name="code" autocomplete="off" required></label>
@@ -432,7 +435,7 @@ async function vueResultats() {
   const total = tout.reduce((s, l) => s + l.canards, 0);
   const tete = tout.filter(l => l.rang <= 3 && l.canards > 0);
   zone.innerHTML = `
-    ${!clos() ? `<p class="statut jury-note">Vue réservée aux organisateurs — classement provisoire, votes encore ouverts.</p>` : ""}
+    ${!revele() ? `<p class="statut jury-note">Vue réservée aux organisateurs — ${clos() ? "classement définitif, pas encore public." : "classement provisoire, votes encore ouverts."}</p>` : ""}
     <p class="bilan">${nbVotants != null ? `<b>${pluriel(nbVotants, "votant")}</b> · ` : ""}<b>${pluriel(total, "canard")}</b> ${total > 1 ? "distribués" : "distribué"}</p>
     ${total === 0 ? `<p class="attente">Aucun vote pour l'instant.</p>` : `
     <div class="laureats">${tete.map(l => `

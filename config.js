@@ -9,6 +9,8 @@ window.CONCOURS = {
   /* Date et heure limite des votes (heure de Paris).
      En ligne, c'est la date enregistrée dans la base qui fait foi. */
   dateLimite: "2026-12-17T18:00:00+01:00",
+  // Heure à laquelle le classement devient visible par tous sur le site (réglée aussi dans la base)
+  dateResultats: "2026-12-17T20:00:00+01:00",
 
   /* Base de votes en ligne (Supabase, projet « concours-canards »).
      Si ces deux champs sont vides, le site passe en mode démonstration. */
@@ -29,8 +31,8 @@ window.CONCOURS = {
   // Page d'accueil : la signature sous le titre, puis les informations pratiques
   signature: "Un projet de la classe de hautbois du CRD de Belfort, à l'initiative d'Alix et Alice.",
   infos: [
-    { titre: "Résultats", texte: "Annoncés à la fin de l'audition de la classe de hautbois, jeudi 17 décembre (début à 18 h 30, amphithéâtre du CRD)." },
-    { titre: "Exposition", texte: "Les dessins sont exposés en salle 202 du CRD de Belfort jusqu'à fin janvier 2027." }
+    { titre: "Résultats", texte: "Annoncés à la fin de l'audition de la classe de hautbois, jeudi 17 décembre (début à 18 h 30, amphithéâtre du CRD), puis affichés sur ce site à partir de 20 h." },
+    { titre: "Exposition", texte: "Les dessins sont exposés en salle 202 du CRD de Belfort jusqu'à fin janvier 2027. Les trois premiers seront encadrés et exposés toute la saison 2026-2027." }
   ],
 
   regles: [
@@ -45,8 +47,8 @@ window.CONCOURS = {
     { titre: "Qui gagne ?",
       texte: "Seuls les votes décident : le dessin qui totalise le plus de canards remporte le concours. En cas d'égalité, c'est le plus grand nombre de n° 1 qui départage, puis le plus grand nombre de n° 2. S'il y a encore égalité, les dessins sont classés ex æquo." },
     { titre: "Jusqu'à quand ?",
-      texte: "Les votes sont ouverts jusqu'au jeudi 17 décembre à 18 h. Le résultat est annoncé le soir même, à la fin de l'audition de la classe de hautbois (début à 18 h 30, amphithéâtre du CRD de Belfort). Le nombre de canards reçus par chaque dessin est affiché sur ce site." },
+      texte: "Les votes sont ouverts jusqu'au jeudi 17 décembre à 18 h. Le résultat est annoncé le soir même, à la fin de l'audition de la classe de hautbois (début à 18 h 30, amphithéâtre du CRD de Belfort). Le classement, avec le nombre de canards reçus par chaque dessin, est affiché sur ce site à partir de 20 h." },
     { titre: "L'exposition",
-      texte: "Les dessins sont exposés dans la salle 202 du CRD de Belfort jusqu'à fin janvier 2027." }
+      texte: "Les dessins sont exposés dans la salle 202 du CRD de Belfort jusqu'à fin janvier 2027. Les dessins du TOP 3 seront encadrés et exposés toute la saison 2026-2027." }
   ]
 };
