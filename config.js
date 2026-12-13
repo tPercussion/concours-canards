@@ -20,7 +20,7 @@ window.CONCOURS = {
      une fois les votes ouverts). L'ordre d'affichage est tiré au sort à chaque visite.
      "auteur" s'écrit en blanc sur le bas du cadre ; laisser "" si inconnu. */
   dessins: [
-    "Aline", "Anaëlle", "Anita", "Lisa", "Lou", "Marceau", "Hugo", "Arthur", "Benjamin", "Caroline",
+    "Aline", "Anaëlle", "Anita", "Hugo", "Lisa", "Marceau", "Lou", "Arthur", "Benjamin", "Caroline",
     "Frederick", "Guillaume", "Laurène", "Marcellin", "Sarah", "Soline", "Valentin", "Maïwenn", "Manon"
   ].map((auteur, i) => {
     const n = String(i + 1).padStart(2, "0");
